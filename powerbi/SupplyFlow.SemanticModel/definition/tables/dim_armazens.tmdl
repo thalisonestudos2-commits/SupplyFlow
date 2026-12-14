@@ -1,0 +1,58 @@
+table dim_armazens
+	lineageTag: 85c1ce05-4e49-4674-8383-731b9c2a7431
+
+	column armazem_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e908fa3-ba18-476f-8652-9f6b32b5385b
+		summarizeBy: none
+		sourceColumn: armazem_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column armazem
+		dataType: string
+		lineageTag: f693add2-e4be-4f60-ae13-88c64d130305
+		summarizeBy: none
+		sourceColumn: armazem
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 9ca33315-82eb-48ec-927e-2858eaf3b06d
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 4d725519-b9da-4c0f-bc1d-c810724e42d4
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c4645e22-cf49-432c-8682-c79605ea6e7a
+		summarizeBy: none
+		sourceColumn: ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_armazens = m
+		mode: import
+		source =
+				let
+				  Origem = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Origem{[Schema = "public", Item = "armazens"]}[Data],
+				  #"Escolher colunas" = Table.SelectColumns(#"Navegação 1", {"id", "nome", "cidade", "estado", "ativo"}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Escolher colunas", {{"id", "armazem_id"}, {"nome", "armazem"}})
+				in
+				  #"Colunas renomeadas"
+
+	annotation PBI_ResultType = Table
+

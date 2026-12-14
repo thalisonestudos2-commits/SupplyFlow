@@ -1,0 +1,203 @@
+table agg_kpis_gerenciais
+	lineageTag: 0020c47f-a5fa-4bf5-8876-d3b76553a53b
+
+	column total_produtos
+		dataType: int64
+		formatString: 0
+		lineageTag: 1764780c-5258-4fe3-9e80-5b1b94a726c6
+		summarizeBy: sum
+		sourceColumn: total_produtos
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_fornecedores
+		dataType: int64
+		formatString: 0
+		lineageTag: db00e770-5805-4170-8dc4-3f3ec4d519c5
+		summarizeBy: sum
+		sourceColumn: total_fornecedores
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_armazens
+		dataType: int64
+		formatString: 0
+		lineageTag: cef0ea94-03a2-48ce-8783-aa2bdbfc6f3c
+		summarizeBy: sum
+		sourceColumn: total_armazens
+
+		annotation SummarizationSetBy = Automatic
+
+	column registros_estoque
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ab45d51-8e27-4aec-98f9-9e6fb794e5ce
+		summarizeBy: sum
+		sourceColumn: registros_estoque
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidades_estoque
+		dataType: int64
+		formatString: 0
+		lineageTag: 5588d241-dc87-4567-a70e-846b063725e1
+		summarizeBy: sum
+		sourceColumn: unidades_estoque
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_estoque
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 6569b37d-117a-4c96-a6cc-baba869b3c24
+		summarizeBy: sum
+		sourceColumn: valor_estoque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column estoques_criticos
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c7ce7ed-c7f7-4716-b2e0-22d14af7b717
+		summarizeBy: sum
+		sourceColumn: estoques_criticos
+
+		annotation SummarizationSetBy = Automatic
+
+	column estoques_zerados
+		dataType: int64
+		formatString: 0
+		lineageTag: 194e751f-6a51-4fa5-ad79-cb2af0ac7729
+		summarizeBy: sum
+		sourceColumn: estoques_zerados
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 53b55cb2-f4c7-4039-a92c-35a7dbf68b51
+		summarizeBy: sum
+		sourceColumn: total_pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total_compras
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 0183f867-94f3-4ce1-9e4d-b71fbe6d7100
+		summarizeBy: sum
+		sourceColumn: valor_total_compras
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column ticket_medio
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 4e47cbb3-70a9-4bc9-9f43-64503153195f
+		summarizeBy: sum
+		sourceColumn: ticket_medio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column pedidos_atrasados
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ef16d0e-c550-4f6b-aa1a-f180750fa45f
+		summarizeBy: sum
+		sourceColumn: pedidos_atrasados
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_no_prazo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4349b5d2-86bf-4692-aeec-c3f393d74f51
+		summarizeBy: sum
+		sourceColumn: entregas_no_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_com_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: aec74201-cccb-4323-9fda-217312c99228
+		summarizeBy: sum
+		sourceColumn: entregas_com_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_movimentacoes
+		dataType: int64
+		formatString: 0
+		lineageTag: d42dc529-4da8-44d3-97a1-f7daa8965069
+		summarizeBy: sum
+		sourceColumn: total_movimentacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidades_entrada
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c052b38-c016-43b1-a59c-fc99a601657b
+		summarizeBy: sum
+		sourceColumn: unidades_entrada
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidades_saida
+		dataType: int64
+		formatString: 0
+		lineageTag: 96d70226-cfc0-4327-8e6e-852ce52a2849
+		summarizeBy: sum
+		sourceColumn: unidades_saida
+
+		annotation SummarizationSetBy = Automatic
+
+	column saldo_movimentado
+		dataType: int64
+		formatString: 0
+		lineageTag: c65eadd6-71a6-48f0-9aef-939825555396
+		summarizeBy: sum
+		sourceColumn: saldo_movimentado
+
+		annotation SummarizationSetBy = Automatic
+
+	column taxa_pontualidade
+		dataType: double
+		lineageTag: 931f4a51-379a-44b8-bea5-1d457a4d3d87
+		summarizeBy: sum
+		sourceColumn: taxa_pontualidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taxa_pedidos_atrasados
+		dataType: double
+		lineageTag: c5713ece-191f-407d-977c-95a3ccc0ef66
+		summarizeBy: sum
+		sourceColumn: taxa_pedidos_atrasados
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition agg_kpis_gerenciais = m
+		mode: import
+		source =
+				let
+				  Fonte = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Fonte{[Schema = "public", Item = "vw_kpis_gerenciais"]}[Data],
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Navegação 1", {{"valor_estoque", Currency.Type}, {"valor_total_compras", Currency.Type}, {"ticket_medio", Currency.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,92 @@
+relationship 5e9be705-2632-4c55-b605-1b1ffab12653
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_categorias.criado_em
+	toColumn: LocalDateTable_6e4df208-3070-4451-826c-592434daa15b.Date
+
+relationship 87dead17-5b67-4652-84e9-9a1d813d3fe4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_fornecedores.criado_em
+	toColumn: LocalDateTable_dc767394-600c-4c78-bc9e-6c854e518d4a.Date
+
+relationship 04db4cbd-1a31-449e-be75-73ee1c824913
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_produtos.criado_em
+	toColumn: LocalDateTable_b41f7034-56f3-49ea-80c4-f8d47af7b083.Date
+
+relationship 9ade49f8-867a-45c2-b9f0-3af6249f6976
+	fromColumn: dim_produtos.categoria_id
+	toColumn: dim_categorias.categoria_id
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7f9a1576-0352-4236-b454-640134216815
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_estoques.atualizado_em
+	toColumn: LocalDateTable_4e04ad6a-edfa-4585-aa97-59b47b386a0e.Date
+
+relationship 48700fbb-411a-48c5-ae26-59ae1b65669d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_movimentacoes.data_movimentacao
+	toColumn: LocalDateTable_07bcb18b-e9c7-4700-ba12-1236a70e2f28.Date
+
+relationship 4cc7321d-7a97-4578-83da-62147d2afe9f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_movimentacoes.mes_referencia
+	toColumn: LocalDateTable_e93c64a2-8d80-43c2-8f9c-9505ee4b1fe4.Date
+
+relationship b4aa40c4-bcf1-4153-8431-e17795956ed7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_pedidos.data_prevista
+	toColumn: LocalDateTable_3db1fa61-f569-4d98-9d88-ddf436dfe8b3.Date
+
+relationship e4a413f3-78fa-44b1-927e-15b464c80d78
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fato_pedidos.data_entrega
+	toColumn: LocalDateTable_6a5a6647-cf27-448e-945c-3a1c0ffeaf7b.Date
+
+relationship 96749e6d-c285-ed5b-9ae1-a87439812c57
+	fromColumn: fato_estoques.produto_id
+	toColumn: dim_produtos.produto_id
+
+relationship f3be4f85-3d44-dfd1-d6e3-55fa8014c7de
+	fromColumn: fato_movimentacoes.produto_id
+	toColumn: dim_produtos.produto_id
+
+relationship bf735834-66db-c686-5873-2a5cbbba5e0d
+	fromColumn: fato_itens_compra.produto_id
+	toColumn: dim_produtos.produto_id
+
+relationship 0d9ccab9-8489-8bdd-0e7c-b8a0b808f744
+	fromColumn: fato_estoques.armazem_id
+	toColumn: dim_armazens.armazem_id
+
+relationship 21c2d2e2-6301-7e83-a4ed-9da7c8ff1dfa
+	fromColumn: fato_movimentacoes.armazem_id
+	toColumn: dim_armazens.armazem_id
+
+relationship cde8cadf-822d-1dc5-4f97-3691a1176f7a
+	fromColumn: fato_pedidos.armazem_id
+	toColumn: dim_armazens.armazem_id
+
+relationship 0849656b-6378-d05c-c32a-c8e54a32f436
+	fromColumn: fato_pedidos.fornecedor_id
+	toColumn: dim_fornecedores.fornecedor_id
+
+relationship f78a66c3-b35c-df56-3f45-e5c72410de87
+	fromColumn: fato_itens_compra.pedido_id
+	toColumn: fato_pedidos.pedido_id
+
+relationship 7332e539-9133-17d6-1764-b04a73e9dfe5
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_fornecedores.fornecedor_id
+	toColumn: agg_desempenho_fornecedores.fornecedor_id
+
+relationship 62ead998-ec78-ec65-3796-1a3c3d55ce60
+	fromColumn: fato_movimentacoes.data
+	toColumn: dim_calendario.Date
+
+relationship 12ebdaed-de33-28fd-1935-f03817ca7c91
+	fromColumn: fato_pedidos.data_pedido
+	toColumn: dim_calendario.Date
+

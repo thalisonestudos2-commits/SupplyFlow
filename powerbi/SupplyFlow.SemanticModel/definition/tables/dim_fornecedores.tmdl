@@ -1,0 +1,72 @@
+table dim_fornecedores
+	lineageTag: aad208ba-b2dd-401f-9038-8be3056a8786
+
+	column fornecedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 586c8874-290f-4cdb-83a3-32519fba60a3
+		summarizeBy: none
+		sourceColumn: fornecedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor
+		dataType: string
+		lineageTag: 56761cdd-cd74-4d97-b63f-27368f134785
+		summarizeBy: none
+		sourceColumn: fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: a7ac90e0-4e69-4049-a4bf-e0d3051b182a
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 4dfc9a98-5884-442a-86ae-49092f682a31
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c9d3529-a764-4663-8cbd-0a67a05104c5
+		summarizeBy: none
+		sourceColumn: ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column criado_em
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 98752512-5a57-4e61-aec3-4cc77a34fe09
+		summarizeBy: none
+		sourceColumn: criado_em
+
+		variation Variação
+			isDefault
+			relationship: 87dead17-5b67-4652-84e9-9a1d813d3fe4
+			defaultHierarchy: LocalDateTable_dc767394-600c-4c78-bc9e-6c854e518d4a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fornecedores = m
+		mode: import
+		source =
+				let
+				  Origem = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Origem{[Schema = "public", Item = "fornecedores"]}[Data],
+				  #"Escolher colunas" = Table.SelectColumns(#"Navegação 1", {"id", "nome", "cidade", "estado", "ativo", "criado_em"}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Escolher colunas", {{"id", "fornecedor_id"}, {"nome", "fornecedor"}})
+				in
+				  #"Colunas renomeadas"
+
+	annotation PBI_ResultType = Table
+

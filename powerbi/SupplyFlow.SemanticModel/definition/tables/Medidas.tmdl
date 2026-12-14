@@ -1,0 +1,119 @@
+table Medidas
+	lineageTag: 129dfb65-3458-4d70-803d-59752f0d7ac2
+
+	measure 'Total Produtos' = DISTINCTCOUNT(dim_produtos[produto_id])
+		formatString: 0
+		lineageTag: f9be5bac-9591-41ab-8fd7-663649ee53c3
+
+	measure 'Total Fornecedores' = DISTINCTCOUNT(dim_fornecedores[fornecedor_id])
+		formatString: 0
+		lineageTag: 3155a946-483f-4adf-9cc0-4773f72ce22e
+
+	measure 'Total Armazens' = DISTINCTCOUNT(dim_armazens[armazem_id])
+		formatString: 0
+		lineageTag: f81d1e65-7dd7-427b-9c54-ee6af95e4202
+
+	measure 'Total Pedidos' = DISTINCTCOUNT(fato_pedidos[pedido_id])
+		formatString: 0
+		lineageTag: e019db2e-55f2-46d1-922b-b68d927d0623
+
+	measure 'Valor Total Compras' = SUM(fato_pedidos[valor_pedido])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 0770baca-8b4e-48dc-8ee4-cb2b937f97d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Ticket Medio' = DIVIDE([Valor Total Compras], [Total Pedidos], 0)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5acb37fa-ffd7-4957-a29d-fedcfd108c54
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Taxa Pontualidade' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        [Total Pedidos],
+			        fato_pedidos[situacao_entrega] = "ENTREGUE NO PRAZO"
+			    ),
+			    CALCULATE(
+			        [Total Pedidos],
+			        fato_pedidos[situacao_entrega] IN {
+			            "ENTREGUE NO PRAZO",
+			            "ENTREGUE COM ATRASO"
+			        }
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5dff53d8-1110-46c5-9558-cc4abba32d65
+
+	measure 'Valor Total Estoque' = SUM(fato_estoques[valor_estoque])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 93b34cbb-e203-40b3-bc9e-c331285355b5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Unidades em estoque' = SUM(fato_estoques[quantidade])
+		formatString: #,0
+		lineageTag: 9cfc7821-5d60-48a9-a71c-57dbf3bcf75d
+
+	measure 'Posições de estoque' = COUNTROWS(fato_estoques)
+		formatString: #,0
+		lineageTag: 21d6a2ed-8312-4a0d-8b8b-2908b5cf7a0c
+
+	measure 'Posições abaixo do mínimo' = COUNTROWS(FILTER(fato_estoques, fato_estoques[quantidade] < fato_estoques[estoque_minimo]))
+		formatString: #,0
+		lineageTag: a28d3b32-702a-447f-b4c9-9b18bd1cbf52
+
+	measure 'Unidades compradas' = SUM(fato_pedidos[total_unidades])
+		formatString: #,0
+		lineageTag: 3ae3c62d-7a3f-4f7a-836f-2d01533d42c7
+
+	measure 'Pedidos atrasados' = CALCULATE([Total Pedidos], fato_pedidos[situacao_entrega] = "ATRASADO")
+		formatString: #,0
+		lineageTag: 83f8f6c8-4318-4009-85ab-5690c7090147
+
+	measure 'Prazo médio de entrega' = AVERAGE(fato_pedidos[prazo_entrega_dias])
+		formatString: 0.0
+		lineageTag: 93e9172c-abe8-47b8-83eb-03e9c90718bd
+
+	measure Movimentações = COUNTROWS(fato_movimentacoes)
+		formatString: #,0
+		lineageTag: 00219e74-4985-4cb5-9e97-cd7dd928d9f7
+
+	measure 'Unidades movimentadas' = SUMX(fato_movimentacoes, ABS(fato_movimentacoes[quantidade]))
+		formatString: #,0
+		lineageTag: a8258645-7b07-4126-87a0-c2a692c925a6
+
+	measure 'Saldo de movimentações' = SUM(fato_movimentacoes[quantidade_liquida])
+		formatString: #,0
+		lineageTag: e6a5b718-5946-43f6-854a-037ef53c16eb
+
+	measure 'Valor movimentado' = SUMX(fato_movimentacoes, ABS(fato_movimentacoes[valor_movimentacao]))
+		formatString: "R$" #,0.00
+		lineageTag: 2dfaf677-3adf-4a23-960c-06cc8a3294d7
+
+	measure 'Produtos em estoque' = DISTINCTCOUNT(fato_estoques[produto_id])
+		formatString: #,0
+		lineageTag: 2ee06446-0d16-45d4-a55b-81b14cc586c2
+
+	measure 'Valor itens comprados' = SUM(fato_itens_compra[valor_total])
+		formatString: "R$" #,0.00
+		lineageTag: 3961cca2-f753-4d8a-913b-b7095583ac42
+
+	column Auxiliar
+		formatString: 0
+		lineageTag: f01ff89e-f2fd-4760-b9ca-daae1ead8c88
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Auxiliar]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = ROW("Auxiliar", 0)
+
+	annotation PBI_Id = 0bde13cc6a2f4225a6cdfbe7fb6403e6
+

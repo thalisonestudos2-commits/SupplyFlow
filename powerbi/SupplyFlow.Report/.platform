@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SupplyFlow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82da2ff1-3386-42d5-a382-cae4248eb478"
+  }
+}

@@ -1,0 +1,132 @@
+table dim_calendario
+	lineageTag: 26bb077b-f32b-461d-813c-ee936035a4d8
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: bcbf9d06-a0ac-4aa9-af96-99b7ab7bf945
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		formatString: 0
+		lineageTag: 1acc26ce-6870-42f8-84c8-528b7e2c1dd0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		formatString: 0
+		lineageTag: 3790a888-8698-48c8-85b1-193996267a8d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		lineageTag: 4f9a9214-07ce-4fa2-b037-8acfad0f01f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [nome_mes]
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_abreviado
+		lineageTag: 0fbff39d-0672-4ccf-a763-1f5bcea3ff61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [mes_abreviado]
+		sortByColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		lineageTag: f7a6db01-4237-47a3-9b76-fe46c041b92d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		lineageTag: 1ea7ddaf-e02f-4f63-ba99-e0ab71937eaf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		lineageTag: b4f67f90-c18d-488c-a469-233a8602d5b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ano_mes]
+		sortByColumn: ano_mes_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes_ordem
+		formatString: 0
+		lineageTag: 29f836bf-f269-4655-9c5b-cbc4f23fe09e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [ano_mes_ordem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		formatString: 0
+		lineageTag: 634d47fd-aca3-40c0-8107-ec752b695975
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		formatString: 0
+		lineageTag: 7a9c14e8-219b-4a7e-95db-2258963a8d03
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [dia_semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_dia_semana
+		lineageTag: cd35fdc8-e742-4d0c-9271-cdd28f2d3839
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [nome_dia_semana]
+		sortByColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "ano", YEAR([Date]),
+				    "mes", MONTH([Date]),
+				    "nome_mes", FORMAT([Date], "mmmm", "pt-BR"),
+				    "mes_abreviado", FORMAT([Date], "mmm", "pt-BR"),
+				    "trimestre", "T" & QUARTER([Date]),
+				    "semestre", "S" & IF(MONTH([Date]) <= 6, 1, 2),
+				    "ano_mes", FORMAT([Date], "yyyy-MM"),
+				    "ano_mes_ordem", YEAR([Date]) * 100 + MONTH([Date]),
+				    "dia", DAY([Date]),
+				    "dia_semana", WEEKDAY([Date], 2),
+				    "nome_dia_semana", FORMAT([Date], "dddd", "pt-BR")
+				)
+
+	annotation PBI_Id = 9cf8f8559fcb4d2eb8e6a30c6c744113
+

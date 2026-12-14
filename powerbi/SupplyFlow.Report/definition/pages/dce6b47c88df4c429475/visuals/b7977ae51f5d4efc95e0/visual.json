@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b7977ae51f5d4efc95e0",
+  "position": {
+    "x": 1735,
+    "y": 120,
+    "width": 445,
+    "height": 130,
+    "z": 4000,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Posições abaixo do mínimo"
+                }
+              },
+              "queryRef": "Medidas.Posições abaixo do mínimo",
+              "nativeQueryRef": "Posições abaixo do mínimo"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

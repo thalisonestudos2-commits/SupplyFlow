@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SupplyFlow"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2703272a-2c01-44e2-a67a-6917552b1824"
+  }
+}

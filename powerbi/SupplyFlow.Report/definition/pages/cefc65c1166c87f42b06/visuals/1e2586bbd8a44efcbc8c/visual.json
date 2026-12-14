@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1e2586bbd8a44efcbc8c",
+  "position": {
+    "x": 1270,
+    "y": 270,
+    "z": 7000,
+    "height": 130,
+    "width": 445,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Armazens"
+                }
+              },
+              "queryRef": "Medidas.Total Armazens",
+              "nativeQueryRef": "Total Armazens"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

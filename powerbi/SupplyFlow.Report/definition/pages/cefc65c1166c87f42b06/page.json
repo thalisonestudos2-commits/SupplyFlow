@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "cefc65c1166c87f42b06",
+  "displayName": "Visão Executiva",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 2220
+}

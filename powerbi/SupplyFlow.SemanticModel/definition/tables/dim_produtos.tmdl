@@ -1,0 +1,110 @@
+table dim_produtos
+	lineageTag: 800a1674-59cc-404f-a6e8-4bfad511f7f3
+
+	column produto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ba26b96-883f-4367-896b-1aa797ccaca6
+		summarizeBy: none
+		sourceColumn: produto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0952a670-02b9-490c-8cd9-64cc7517a4a2
+		summarizeBy: none
+		sourceColumn: categoria_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: da5757f8-95b7-4eed-934d-82876b1f43f1
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto
+		dataType: string
+		lineageTag: 2e2ce9f8-6310-42e3-9285-8336e651e5bb
+		summarizeBy: none
+		sourceColumn: produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: d630f3b9-b117-464f-9f32-1c6d8200f1c1
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade_medida
+		dataType: string
+		lineageTag: c4dd5d40-4c59-4441-a2ff-d593c9f52263
+		summarizeBy: none
+		sourceColumn: unidade_medida
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_unitario
+		dataType: decimal
+		lineageTag: 2bbc5d53-6d8a-447e-beec-7f9f0c177d5f
+		summarizeBy: sum
+		sourceColumn: custo_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estoque_minimo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ee65a72-97d6-468e-917b-0139493db4c9
+		summarizeBy: sum
+		sourceColumn: estoque_minimo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5037977c-607f-4aa7-81e4-196ab6b6d7b7
+		summarizeBy: none
+		sourceColumn: ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column criado_em
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 005d02e0-22b7-4b11-9dbe-e163528c98b9
+		summarizeBy: none
+		sourceColumn: criado_em
+
+		variation Variação
+			isDefault
+			relationship: 04db4cbd-1a31-449e-be75-73ee1c824913
+			defaultHierarchy: LocalDateTable_b41f7034-56f3-49ea-80c4-f8d47af7b083.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_produtos = m
+		mode: import
+		source =
+				let
+				  Origem = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Origem{[Schema = "public", Item = "produtos"]}[Data],
+				  #"Escolher colunas" = Table.SelectColumns(#"Navegação 1", {"id", "categoria_id", "sku", "nome", "descricao", "unidade_medida", "custo_unitario", "estoque_minimo", "ativo", "criado_em"}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Escolher colunas", {{"id", "produto_id"}, {"categoria_id", "categoria_id"}}),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Colunas renomeadas", {{"custo_unitario", Currency.Type}}),
+				  #"Colunas renomeadas 1" = Table.RenameColumns(#"Tipo de coluna alterado", {{"nome", "produto"}})
+				in
+				  #"Colunas renomeadas 1"
+
+	annotation PBI_ResultType = Table
+

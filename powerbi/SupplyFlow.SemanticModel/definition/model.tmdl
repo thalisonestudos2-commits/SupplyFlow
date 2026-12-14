@@ -1,0 +1,39 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_armazens","dim_categorias","dim_fornecedores","dim_produtos","fato_itens_compra","agg_desempenho_fornecedores","fato_estoques","agg_kpis_gerenciais","fato_movimentacoes","fato_pedidos"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_armazens
+ref table dim_categorias
+ref table DateTableTemplate_bc4a69b2-fe39-4aef-8aef-c40c838a80bc
+ref table LocalDateTable_6e4df208-3070-4451-826c-592434daa15b
+ref table dim_fornecedores
+ref table LocalDateTable_dc767394-600c-4c78-bc9e-6c854e518d4a
+ref table dim_produtos
+ref table LocalDateTable_b41f7034-56f3-49ea-80c4-f8d47af7b083
+ref table fato_itens_compra
+ref table agg_desempenho_fornecedores
+ref table fato_estoques
+ref table LocalDateTable_4e04ad6a-edfa-4585-aa97-59b47b386a0e
+ref table agg_kpis_gerenciais
+ref table fato_movimentacoes
+ref table LocalDateTable_07bcb18b-e9c7-4700-ba12-1236a70e2f28
+ref table LocalDateTable_e93c64a2-8d80-43c2-8f9c-9505ee4b1fe4
+ref table fato_pedidos
+ref table LocalDateTable_3db1fa61-f569-4d98-9d88-ddf436dfe8b3
+ref table LocalDateTable_6a5a6647-cf27-448e-945c-3a1c0ffeaf7b
+ref table dim_calendario
+ref table Medidas
+
+ref cultureInfo pt-BR
+

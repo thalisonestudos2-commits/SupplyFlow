@@ -1,0 +1,156 @@
+table fato_pedidos
+	lineageTag: 3a14efa0-8329-4de7-82a1-48a46fc675d9
+
+	column pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 36dd16b2-1bec-4217-bf60-4922b6d67657
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fornecedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e57bf48-4767-40b5-97df-4ba455418593
+		summarizeBy: none
+		sourceColumn: fornecedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column armazem_id
+		dataType: int64
+		formatString: 0
+		lineageTag: db269933-ab84-4514-b7a0-f74fe953f469
+		summarizeBy: none
+		sourceColumn: armazem_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column armazem
+		dataType: string
+		lineageTag: 1516e7c4-e547-42f0-be58-d4fda8563628
+		summarizeBy: none
+		sourceColumn: armazem
+
+		annotation SummarizationSetBy = Automatic
+
+	column usuario_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 51368040-5ef8-4b23-bf67-3f454473bbe5
+		summarizeBy: sum
+		sourceColumn: usuario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_pedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e21070df-c2e8-4dd5-af5a-27be7a1149cd
+		summarizeBy: none
+		sourceColumn: data_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_prevista
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fb01cdc3-1487-495a-8ebe-f8c910742949
+		summarizeBy: none
+		sourceColumn: data_prevista
+
+		variation Variação
+			isDefault
+			relationship: b4aa40c4-bcf1-4153-8431-e17795956ed7
+			defaultHierarchy: LocalDateTable_3db1fa61-f569-4d98-9d88-ddf436dfe8b3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_entrega
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b922c9f7-dd7e-4f9e-9cbb-a7dccabc5461
+		summarizeBy: none
+		sourceColumn: data_entrega
+
+		variation Variação
+			isDefault
+			relationship: e4a413f3-78fa-44b1-927e-15b464c80d78
+			defaultHierarchy: LocalDateTable_6a5a6647-cf27-448e-945c-3a1c0ffeaf7b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: c79eb5c2-2b27-417e-95a0-5bb6be3c6530
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_itens
+		dataType: int64
+		formatString: 0
+		lineageTag: fe767629-5ea4-475b-b78e-e960026d6346
+		summarizeBy: sum
+		sourceColumn: total_itens
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_unidades
+		dataType: int64
+		formatString: 0
+		lineageTag: b5e595aa-e94d-46e5-b932-fcf64c553394
+		summarizeBy: sum
+		sourceColumn: total_unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_pedido
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 739e35ae-d42b-4774-b9e0-6dc7a525efd3
+		summarizeBy: sum
+		sourceColumn: valor_pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column prazo_entrega_dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e6706d1-8938-47ee-84f9-33b189df77bf
+		summarizeBy: sum
+		sourceColumn: prazo_entrega_dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_entrega
+		dataType: string
+		lineageTag: 3816d31f-7112-4a1f-be53-95915f5a8a96
+		summarizeBy: none
+		sourceColumn: situacao_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_pedidos = m
+		mode: import
+		source =
+				let
+				  Fonte = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Fonte{[Schema = "public", Item = "vw_pedidos_compra"]}[Data],
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Navegação 1", {{"valor_pedido", Currency.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table dim_categorias
+	lineageTag: 7103023e-520f-4b2b-a9cf-96ef003b5047
+
+	column categoria_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bbd7f27e-8553-4f04-b097-be3dfc96bc7f
+		summarizeBy: none
+		sourceColumn: categoria_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: 6732cf89-6667-4a09-a660-547cfd9247eb
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 28002549-393b-43ab-b7fb-8532cb3bdd5f
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column criado_em
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c404fe67-f3c0-44f6-a8bb-81a03a7328bc
+		summarizeBy: none
+		sourceColumn: criado_em
+
+		variation Variação
+			isDefault
+			relationship: 5e9be705-2632-4c55-b605-1b1ffab12653
+			defaultHierarchy: LocalDateTable_6e4df208-3070-4451-826c-592434daa15b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_categorias = m
+		mode: import
+		source =
+				let
+				  Origem = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Origem{[Schema = "public", Item = "categorias"]}[Data],
+				  #"Escolher colunas" = Table.SelectColumns(#"Navegação 1", {"id", "nome", "descricao", "criado_em"}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Escolher colunas", {{"id", "categoria_id"}, {"nome", "categoria"}})
+				in
+				  #"Colunas renomeadas"
+
+	annotation PBI_ResultType = Table
+

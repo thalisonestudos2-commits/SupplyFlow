@@ -1,0 +1,75 @@
+table fato_itens_compra
+	lineageTag: c8c1e6a3-92c7-41de-976c-69014b70f012
+
+	column item_pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b2e303b-4c95-4a78-ac76-b8bccbb884a6
+		summarizeBy: sum
+		sourceColumn: item_pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedido_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ef615d-63f2-4638-acde-5e2a7712465e
+		summarizeBy: none
+		sourceColumn: pedido_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column produto_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a1773173-e068-4f3f-9795-b93e17b89ed8
+		summarizeBy: none
+		sourceColumn: produto_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 5357499d-8cd7-4557-981b-3356e4f20a4f
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column preco_unitario
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 82c32bb5-e909-4b5f-bfc9-c622a4d3d0a6
+		summarizeBy: sum
+		sourceColumn: preco_unitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column valor_total
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: b825b6fd-cc29-4c35-b654-b06b079edda3
+		summarizeBy: sum
+		sourceColumn: valor_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	partition fato_itens_compra = m
+		mode: import
+		source =
+				let
+				  Fonte = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Fonte{[Schema = "public", Item = "itens_pedido"]}[Data],
+				  #"Escolher colunas" = Table.SelectColumns(#"Navegação 1", {"id", "pedido_id", "produto_id", "quantidade", "preco_unitario", "valor_total"}),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Escolher colunas", {{"id", "item_pedido_id"}}),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Colunas renomeadas", {{"preco_unitario", Currency.Type}, {"valor_total", Currency.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

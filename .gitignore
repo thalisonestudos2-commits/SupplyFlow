@@ -1,0 +1,37 @@
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Configurações locais
+.vscode/
+.idea/
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
+~$*
+# Power BI: cache e configurações locais
+**/.pbi/
+*.abf
+*.pbix
+# Backups locais
+*.backup
+*.dump
+*.zip

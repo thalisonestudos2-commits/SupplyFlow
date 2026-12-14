@@ -1,0 +1,109 @@
+table agg_desempenho_fornecedores
+	lineageTag: 2c44a9a5-d001-4055-baa6-b443b2a9ad53
+
+	column fornecedor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c7f5e6d1-4be0-4954-adb5-d90cc2065a8d
+		summarizeBy: none
+		sourceColumn: fornecedor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_pedidos
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ff79271-10d3-4bb1-9ad7-f72627a21e76
+		summarizeBy: sum
+		sourceColumn: total_pedidos
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_total_compras
+		dataType: decimal
+		formatString: "R$"\ #,0.###############;-"R$"\ #,0.###############;"R$"\ #,0.###############
+		lineageTag: 78dda234-b4e9-46f8-a7ef-41e3bfde47f9
+		summarizeBy: sum
+		sourceColumn: valor_total_compras
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column total_unidades
+		dataType: int64
+		formatString: 0
+		lineageTag: 923a6fdf-579a-4eff-8276-d3ccfea4a832
+		summarizeBy: sum
+		sourceColumn: total_unidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_no_prazo
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a3a51b2-6d28-419e-8d79-29c1871118b4
+		summarizeBy: sum
+		sourceColumn: entregas_no_prazo
+
+		annotation SummarizationSetBy = Automatic
+
+	column entregas_com_atraso
+		dataType: int64
+		formatString: 0
+		lineageTag: 0269dc0a-637c-4fbf-86e8-6be6340a50e8
+		summarizeBy: sum
+		sourceColumn: entregas_com_atraso
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos_atrasados
+		dataType: int64
+		formatString: 0
+		lineageTag: b05f996c-e7bb-40f6-921f-8c005fd85956
+		summarizeBy: sum
+		sourceColumn: pedidos_atrasados
+
+		annotation SummarizationSetBy = Automatic
+
+	column pedidos_em_andamento
+		dataType: int64
+		formatString: 0
+		lineageTag: c30c7ea3-5b03-41cc-b51e-64ddc8916280
+		summarizeBy: sum
+		sourceColumn: pedidos_em_andamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column prazo_medio_entrega
+		dataType: double
+		lineageTag: 7015a46e-2f75-4cbb-8903-51cc3d21720b
+		summarizeBy: sum
+		sourceColumn: prazo_medio_entrega
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column taxa_pontualidade
+		dataType: double
+		lineageTag: 3bf6ab4a-d2dc-4fea-adb0-c2da7455f865
+		summarizeBy: sum
+		sourceColumn: taxa_pontualidade
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition agg_desempenho_fornecedores = m
+		mode: import
+		source =
+				let
+				  Fonte = PostgreSQL.Database("localhost:5432", "supplyflow"),
+				  #"Navegação 1" = Fonte{[Schema = "public", Item = "vw_desempenho_fornecedores"]}[Data],
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Navegação 1", {{"valor_total_compras", Currency.Type}, {"total_unidades", Int64.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
